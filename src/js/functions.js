@@ -192,7 +192,7 @@ const _FALAS_GIFS = {
     chapeuNerd: { cabFalando: "cabeca-chapeu-nerd-falando.gif", cabIdle: "cabeca-chapeu-nerd.png", hFalando: "hiitsumo-chapeu-nerd-falando.gif", hIdle: "hiitsumo-chapeu-nerd.png", salvarAudio: false },
     chapeuOlhoFechado: { cabFalando: "cabeca-chapeu-olho-fechado-falando.gif", cabIdle: "cabeca-chapeu-olho-fechado.png", hFalando: "hiitsumo-chapeu-olho-fechado-falando.gif", hIdle: "hiitsumo-chapeu-olho-fechado.png", salvarAudio: false },
     chapeuMagia: { cabFalando: "cabeca-chapeu-magia-falando.gif", cabIdle: "cabeca-chapeu-magia.gif", hFalando: "hiitsumo-chapeu-magia-falando.gif", hIdle: "hiitsumo-chapeu-magia.gif", salvarAudio: false },
-    coradaDedoNormal: { cabFalando: "cabeca-corada-normal-falando.gif", cabIdle: "cabeca-corada-normal.gif", hFalando: "hiitsumo-corada-dedo-normal-falando.gif", hIdle: "hiitsumo-corada-dedo-normal.gif", salvarAudio: false },
+        coradaDedoNormal: { cabFalando: "cabeca-corada-dedo-normal-falando.gif", cabIdle: "cabeca-corada-dedo-normal.gif", hFalando: "hiitsumo-corada-dedo-normal-falando.gif", hIdle: "hiitsumo-corada-dedo-normal.gif", salvarAudio: false },
     coradaDedo: { cabFalando: "cabeca-corada-falando.gif", cabIdle: "cabeca-corada.gif", hFalando: "hiitsumo-corada-dedo-falando.gif", hIdle: "hiitsumo-corada-dedo.gif", salvarAudio: false },
     corada: { cabFalando: "cabeca-corada-falando.gif", cabIdle: "cabeca-corada.gif", hFalando: "hiitsumo-corada-falando.gif", hIdle: "hiitsumo-corada.gif", salvarAudio: false },
     V: { cabFalando: "cabeca-V-falando.gif", cabIdle: "cabeca-V.gif", hFalando: "hiitsumo-V-falando.gif", hIdle: "hiitsumo-V.gif", salvarAudio: false },

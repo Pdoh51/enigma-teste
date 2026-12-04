@@ -28,7 +28,7 @@ let emConexao1 = false;
 let emTransicao = false; // bloqueia o listener durante troca de fase
 
 const senhas = [
-    ["Iyauck y zoack", "Iyauck zoack", "Iyauck y Zoack", "Iyauck Zoack"],
+    ["Jyaul y zoacl", "Jyaul zoacl", "jyaul y zoacl", "jyaul zoacl", "Jyaul y Zoacl", "Jyaul Zoacl"],
     ["1"],
     ["Yutyrannus huali", "Yutyrannus Huali", "yutyrannus huali", "yutyrannus Huali"],
     ["1"]
@@ -135,7 +135,7 @@ function esconderOpcoes1() {
 
 function avancarOpcao(novoEstado) {
     HiitsumoEstado2 = novoEstado;
-    esconderOpcoes1();
+    Opcoes1();
     // Pequeno delay para garantir que o onclick terminou antes de chamar o tick
     setTimeout(() => {
         if (faseAtual === 0) tickBoss1();
@@ -155,7 +155,10 @@ document.addEventListener("click", (e) => {
     if (e.target.closest(".linha-senha")) return;
     if (e.target.closest("#iniciar")) return;
 
+    if (typeof jogoAtivo !== "undefined" && jogoAtivo && !dialogoJogoAberto) return;
+
     if (digitando) { pulando = true; return; }
+    if (window.pausadoPeloJogo) return;
 
     if (emConexao1) { tickConexao1(); return; }
     if (faseAtual === 0 && HiitsumoEstado2 > 0) { tickBoss1(); return; }

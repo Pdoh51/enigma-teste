@@ -108,6 +108,53 @@
         <p class="resposta-fase" id="dica-5"></p>
     </div>
 
+    <!-- ============================================================================================================
+    MINIJOGO — Gancho / Meteoros (parte final da conexão 4). Fica escondido até iniciarMinijogo() ser chamada.
+    ============================================================================================================ -->
+    <div id="telaJogo">
+
+        <div id="fundoJogo">
+            <img src="./src/img/espaco.gif" class="fundo-img" id="fundoJogo1" alt="">
+            <img src="./src/img/espaco.gif" class="fundo-img" id="fundoJogo2" alt="">
+        </div>
+
+        <img src="./src/img/maquina-tempo3.gif" id="personagemJogo" alt="personagem">
+        <img src="./src/img/engrenagem.png" id="alvoJogo" alt="alvo">
+
+        <div id="obstaculosJogo">
+            <img src="./src/img/m-p.webp" class="meteoro meteoro-p" data-idx="0" alt="">
+            <img src="./src/img/m-p.webp" class="meteoro meteoro-p" data-idx="1" alt="">
+            <img src="./src/img/m-p.webp" class="meteoro meteoro-p" data-idx="2" alt="">
+            <img src="./src/img/m-p.webp" class="meteoro meteoro-p" data-idx="3" alt="">
+            <img src="./src/img/m-p.webp" class="meteoro meteoro-p" data-idx="4" alt="">
+            <img src="./src/img/m-m.webp" class="meteoro meteoro-m" data-idx="5" alt="">
+            <img src="./src/img/m-m.webp" class="meteoro meteoro-m" data-idx="6" alt="">
+            <img src="./src/img/m-m.webp" class="meteoro meteoro-m" data-idx="7" alt="">
+            <img src="./src/img/m-m.webp" class="meteoro meteoro-m" data-idx="8" alt="">
+            <img src="./src/img/m-m.webp" class="meteoro meteoro-m" data-idx="9" alt="">
+            <img src="./src/img/m-g.webp" class="meteoro meteoro-g" data-idx="10" alt="">
+            <img src="./src/img/m-g.webp" class="meteoro meteoro-g" data-idx="11" alt="">
+            <img src="./src/img/m-g.webp" class="meteoro meteoro-g" data-idx="12" alt="">
+            <img src="./src/img/m-g.webp" class="meteoro meteoro-g" data-idx="13" alt="">
+            <img src="./src/img/m-g.webp" class="meteoro meteoro-g" data-idx="14" alt="">
+        </div>
+
+        <div id="vidasJogo"></div>
+
+        <canvas id="canvasJogo"></canvas>
+
+        <div id="gameoverJogo">
+            <h1>GAME OVER</h1>
+            <small>Pressione Espaço para reiniciar</small>
+        </div>
+
+        <!-- Caixa de fala do minijogo — sem a Hiitsumo aparecendo -->
+        <div id="caixaFalaJogo" class="caixa-fala-jogo">
+            <p id="falaJogo"></p>
+        </div>
+
+    </div>
+
 
     <audio id="audioHiitsumo" src="./src/audio/fala.mp3"></audio>
     <audio id="blang" src="./src/audio/blang.mp3"></audio>
@@ -141,6 +188,7 @@
     <script src="./src/js/conexao4.js"></script>
     <script src="./src/js/save.js"></script>
     <script src="./src/js/functions.js"></script>
+    <script src="./src/js/minijogo.js"></script>
 </body>
 
 </html>

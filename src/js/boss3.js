@@ -105,7 +105,7 @@ function tickBoss3() {
         digitarOpcao('"Um banheiro químico?"', "opcaoB1");
 
         opcA1.onclick = () => { avancarOpcao(HiitsumoEstado2 + 1); };
-        opcB1.onclick = () => { avancarOpcao(HiitsumoEstado2 + 5); };
+        opcB1.onclick = () => { avancarOpcao(HiitsumoEstado2 + 7); };
     } else if (HiitsumoEstado2 === 16) {
         esconderOpcoes1();
         mensagem1.style.display = "none";
@@ -416,7 +416,7 @@ function tickBoss3() {
         mensagem2.style.display = "none";
 
         dinossauroRugido.play();
-        Hiitsumo.src = "./src/img/hiitsumo-assustada.gif";
+        Hiitsumo.src = "./src/img/hiitsumo-surpresa.gif";
         bossImg.src = "./src/img/boss2-surpresa.gif";
 
         setTimeout(() => {
@@ -871,9 +871,12 @@ function tickBoss3() {
         digitarMensagem_Boss(`(Vocês continuam procurando a engrenagem no meio da floresta grande, até encontrar ela presa entre um cacho de bananas.)`, "falaBoss", "dinossauroParado");
         HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 157) {
+        document.querySelector(".engrenagens").style.opacity = "1";
+        atualizarEngrenagem();
         digitarMensagem_Boss(`(Após recuperar a peça, vocês voltam até a máquina do tempo.)`, "falaBoss", "dinossauroParado");
         HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 158) {
+        document.querySelector(".engrenagens").style.opacity = "0";
         mensagem1.style.display = "flex";
         mensagem2.style.display = "none";
         cabeca1.style.display = "flex";

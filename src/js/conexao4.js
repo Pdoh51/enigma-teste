@@ -14,10 +14,10 @@ function tickConexao4() {
     // ============================================================================================================
 
     if (HiitsumoEstado3 === 1) {
-        hiitsumoInicial.style.display    = "flex";
-        hiitsumoInicial.style.opacity    = "1";
+        hiitsumoInicial.style.display = "flex";
+        hiitsumoInicial.style.opacity = "1";
         hiitsumoInicial.style.visibility = "visible";
-        cabecaIntro.style.display        = "flex";
+        cabecaIntro.style.display = "flex";
 
         digitarMensagemIntro("Eu assisti esses filmes até enjoar quando eu era mais nova! Decorei todas as falas de The Great Paradox.", "falaHiitsumoIntro", "empatica");
         HiitsumoEstado3 += 1;
@@ -77,7 +77,7 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 15) {
-        mensagem.style.display    = "none";
+        mensagem.style.display = "none";
         cabecaIntro.style.display = "none";
         document.getElementById("opcoes").style.display = "block";
         opcA.style.display = "block"; digitarOpcao('"Sim, foi divertido."', "opcaoA");
@@ -86,14 +86,14 @@ function tickConexao4() {
         opcB.onclick = () => { HiitsumoEstado3 = 17; tickConexao4(); };
 
     } else if (HiitsumoEstado3 === 16) {
-        mensagem.style.display    = "flex";
+        mensagem.style.display = "flex";
         cabecaIntro.style.display = "flex";
         document.getElementById("opcoes").style.display = "none";
         digitarMensagemIntro("Meu senso de humor é terrível, que bom que o seu também é.", "falaHiitsumoIntro", "rindo");
         HiitsumoEstado3 = 20;
 
     } else if (HiitsumoEstado3 === 17) {
-        mensagem.style.display    = "flex";
+        mensagem.style.display = "flex";
         cabecaIntro.style.display = "flex";
         document.getElementById("opcoes").style.display = "none";
         digitarMensagemIntro("Poxa, que pena.", "falaHiitsumoIntro", "feliz");
@@ -120,7 +120,7 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 24) {
-        mensagem.style.display    = "none";
+        mensagem.style.display = "none";
         cabecaIntro.style.display = "none";
         document.getElementById("opcoes").style.display = "block";
         opcA.style.display = "block"; digitarOpcao('"Assista Chainsaw Man."', "opcaoA");
@@ -129,7 +129,7 @@ function tickConexao4() {
         opcB.onclick = () => { HiitsumoEstado3 = 25; tickConexao4(); };
 
     } else if (HiitsumoEstado3 === 25) {
-        mensagem.style.display    = "flex";
+        mensagem.style.display = "flex";
         cabecaIntro.style.display = "flex";
         document.getElementById("opcoes").style.display = "none";
         digitarMensagemIntro("Eu vou assistir, se quiser, depois podemos assistir juntos.", "falaHiitsumoIntro", "empatica");
@@ -138,13 +138,13 @@ function tickConexao4() {
     } else if (HiitsumoEstado3 === 26) {
         cabecaIntro.style.display = "none";
         digitarMensagemIntro("(Você balança a cabeça e volta a assistir a série com Hiitsumo.)", "falaHiitsumoIntro");
-        HiitsumoEstado3 = 100; 
+        HiitsumoEstado3 = 100;
 
     } else if (HiitsumoEstado3 === 50) {
-        hiitsumoInicial.style.display    = "flex";
-        hiitsumoInicial.style.opacity    = "1";
+        hiitsumoInicial.style.display = "flex";
+        hiitsumoInicial.style.opacity = "1";
         hiitsumoInicial.style.visibility = "visible";
-        cabecaIntro.style.display        = "flex";
+        cabecaIntro.style.display = "flex";
 
         digitarMensagemIntro("Eu precisava estudar bastante pra ajudar meu pai a construir a máquina, então eu tirei todas as minhas redes sociais para eu me focar ao máximo.", "falaHiitsumoIntro", "normal");
         HiitsumoEstado3 += 1;
@@ -180,16 +180,16 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 58) {
-        mensagem.style.display    = "none";
+        mensagem.style.display = "none";
         cabecaIntro.style.display = "none";
         document.getElementById("opcoes").style.display = "block";
         opcA.style.display = "block"; digitarOpcao('"Você não precisa se esforçar tanto."', "opcaoA");
         opcB.style.display = "block"; digitarOpcao('"..."', "opcaoB");
         opcA.onclick = () => { HiitsumoEstado3 = 59; tickConexao4(); };
-        opcB.onclick = () => { HiitsumoEstado3 = 68; tickConexao4(); }; 
+        opcB.onclick = () => { HiitsumoEstado3 = 68; tickConexao4(); };
 
     } else if (HiitsumoEstado3 === 59) {
-        mensagem.style.display    = "flex";
+        mensagem.style.display = "flex";
         cabecaIntro.style.display = "flex";
         document.getElementById("opcoes").style.display = "none";
         digitarMensagemIntro("Um pouco mais de maestria faz toda a diferença …", "falaHiitsumoIntro", "normal");
@@ -200,7 +200,7 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 61) {
-        mensagem.style.display    = "none";
+        mensagem.style.display = "none";
         cabecaIntro.style.display = "none";
         document.getElementById("opcoes").style.display = "block";
         opcA.style.display = "block"; digitarOpcao('"Você pode contar comigo."', "opcaoA");
@@ -208,7 +208,7 @@ function tickConexao4() {
         opcA.onclick = () => { HiitsumoEstado3 = 62; tickConexao4(); };
 
     } else if (HiitsumoEstado3 === 62) {
-        mensagem.style.display    = "flex";
+        mensagem.style.display = "flex";
         cabecaIntro.style.display = "flex";
         document.getElementById("opcoes").style.display = "none";
         digitarMensagemIntro("...", "falaHiitsumoIntro", "triste");
@@ -228,20 +228,22 @@ function tickConexao4() {
 
     } else if (HiitsumoEstado3 === 66) {
         digitarMensagemIntro("Vamos continuar assistindo enquanto isso.", "falaHiitsumoIntro", "normal");
-        HiitsumoEstado3 = 68; 
+        HiitsumoEstado3 = 68;
 
     } else if (HiitsumoEstado3 === 68) {
+        mensagem.style.display = "flex";
         cabecaIntro.style.display = "none";
+        document.getElementById("opcoes").style.display = "none";
         digitarMensagemIntro("(Vocês continuam assistindo normalmente.)", "falaHiitsumoIntro");
-        HiitsumoEstado3 = 100; 
+        HiitsumoEstado3 = 100;
 
     } else if (HiitsumoEstado3 === 100) {
         antesEspaco.pause();
         antesEspaco.loop = false;
-        
+
         cabecaIntro.style.display = "none";
         digitarMensagemIntro("(Mas, passando a hora chegou o momento em que…)", "falaHiitsumoIntro");
-        
+        HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 101) {
         digitarMensagemIntro("(TRUNK!)", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
@@ -310,10 +312,34 @@ function tickConexao4() {
     } else if (HiitsumoEstado3 === 119) {
         cabecaIntro.style.display = "flex";
         digitarMensagemIntro("Só precisa agarrar a engrenagem e desviar dos meteoros, muito fáci-", "falaHiitsumoIntro", "normal");
-        
-        TimeRanges.apply(HiitsumoEstado3 = 120, tickConexao4, 3000);
+
+        HiitsumoEstado3 = 999; // estado de espera: cliques não fazem nada até o timer terminar
+        setTimeout(() => { HiitsumoEstado3 = 120; tickConexao4(); }, 3000);
+
     } else if (HiitsumoEstado3 === 120) {
-        digitandoMensagemIntro("METEROROS??????", "falaHiitsumoIntro", "surpresaClassico");
+        digitarMensagemIntro("METEROROS??????", "falaHiitsumoIntro", "surpresaClassico");
         HiitsumoEstado3 += 1;
+
+    } else if (HiitsumoEstado3 === 121) {
+        // Transição rápida (fade pra preto) e entrada no minijogo
+        if (typeof iniciarMinijogo !== "function") {
+            console.warn("iniciarMinijogo() não existe ainda — adicione o jogo.js ao projeto.");
+            return;
+        }
+        mensagem.style.display = "none";
+        introducao.style.display = "none";
+        fundo.style.display = "none";
+        cabecaIntro.style.display = "none";
+
+        const overlay = document.createElement("div");
+        overlay.style.cssText = "position:fixed;inset:0;background:#000;opacity:0;transition:opacity .6s ease;z-index:9999;";
+        document.body.appendChild(overlay);
+        requestAnimationFrame(() => { overlay.style.opacity = "1"; });
+
+        setTimeout(() => {
+            iniciarMinijogo();
+            overlay.style.opacity = "0";
+            setTimeout(() => overlay.remove(), 650);
+        }, 650);
     }
 }
