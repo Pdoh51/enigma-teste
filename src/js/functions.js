@@ -56,6 +56,26 @@ function digitarOpcao(texto, elementoId, velocidade = 40) {
 
 
 // ================================================================================================================
+// PULAR DIGITAÇÃO — evita que o MESMO clique que iniciou a fala também a complete
+// (o clique dispara o avanço da fala e, no mesmo evento, o listener geral marca "pulando = true")
+// ================================================================================================================
+
+let avancarAposTerminarDigitacao = false; // antes era criada "sem querer" como global na 1ª fala
+const JANELA_IGNORAR_PULO_MS = 150;
+let _inicioDigitacao = 0;
+
+function _marcarInicioDigitacao() {
+    _inicioDigitacao = performance.now();
+}
+
+// true = é um clique de verdade no meio da fala (pode completar o texto)
+// false = é o "eco" do clique que acabou de iniciar a fala (ignorar)
+function _puloValido() {
+    return (performance.now() - _inicioDigitacao) > JANELA_IGNORAR_PULO_MS;
+}
+
+
+// ================================================================================================================
 // INTRO  (cabecaIntro / HiitsumoIntro)
 // ================================================================================================================
 
@@ -128,6 +148,7 @@ function digitarMensagemIntro(texto, elementoId, estado = "normal", velocidade =
     textoCompleto = texto;
     pulando = false;
     digitando = true;
+    _marcarInicioDigitacao();
     avancarAposTerminarDigitacao = false;
     elemento.textContent = "";
     elemento.style.display = "block";
@@ -159,10 +180,13 @@ function digitarMensagemIntro(texto, elementoId, estado = "normal", velocidade =
     let i = 0;
     elemento._introInterval = setInterval(() => {
         if (pulando) {
-            elemento.textContent = textoCompleto;
-            pulando = false;
-            parar();
-            return;
+            if (_puloValido()) {
+                elemento.textContent = textoCompleto;
+                pulando = false;
+                parar();
+                return;
+            }
+            pulando = false; // eco do clique que iniciou a fala: ignora
         }
         if (i < texto.length) { elemento.textContent += texto.charAt(i++); }
         else { parar(); }
@@ -189,10 +213,11 @@ const _FALAS_GIFS = {
     nerd: { cabFalando: "cabeca-nerd-falando.gif", cabIdle: "cabeca-nerd.gif", hFalando: "hiitsumo-nerd-falando.gif", hIdle: "hiitsumo-nerd.gif", salvarAudio: false },
     animada: { cabFalando: "cabeca-animada-falando.gif", cabIdle: "cabeca-animada.gif", hFalando: "hiitsumo-animada-falando.gif", hIdle: "hiitsumo-animada.gif", salvarAudio: false },
     chapeu: { cabFalando: "cabeca-chapeu-falando.gif", cabIdle: "cabeca-chapeu.gif", hFalando: "hiitsumo-chapeu-falando.gif", hIdle: "hiitsumo-chapeu.gif", salvarAudio: false },
+    empatica: { cabFalando: "cabeca-empatica-falando.gif", cabIdle: "cabeca-empatica.gif", hFalando: "hiitsumo-empatica-falando.gif", hIdle: "hiitsumo-empatica.gif", salvarAudio: false },
     chapeuNerd: { cabFalando: "cabeca-chapeu-nerd-falando.gif", cabIdle: "cabeca-chapeu-nerd.png", hFalando: "hiitsumo-chapeu-nerd-falando.gif", hIdle: "hiitsumo-chapeu-nerd.png", salvarAudio: false },
     chapeuOlhoFechado: { cabFalando: "cabeca-chapeu-olho-fechado-falando.gif", cabIdle: "cabeca-chapeu-olho-fechado.png", hFalando: "hiitsumo-chapeu-olho-fechado-falando.gif", hIdle: "hiitsumo-chapeu-olho-fechado.png", salvarAudio: false },
     chapeuMagia: { cabFalando: "cabeca-chapeu-magia-falando.gif", cabIdle: "cabeca-chapeu-magia.gif", hFalando: "hiitsumo-chapeu-magia-falando.gif", hIdle: "hiitsumo-chapeu-magia.gif", salvarAudio: false },
-        coradaDedoNormal: { cabFalando: "cabeca-corada-dedo-normal-falando.gif", cabIdle: "cabeca-corada-dedo-normal.gif", hFalando: "hiitsumo-corada-dedo-normal-falando.gif", hIdle: "hiitsumo-corada-dedo-normal.gif", salvarAudio: false },
+    coradaDedoNormal: { cabFalando: "cabeca-corada-dedo-normal-falando.gif", cabIdle: "cabeca-corada-dedo-normal.gif", hFalando: "hiitsumo-corada-dedo-normal-falando.gif", hIdle: "hiitsumo-corada-dedo-normal.gif", salvarAudio: false },
     coradaDedo: { cabFalando: "cabeca-corada-falando.gif", cabIdle: "cabeca-corada.gif", hFalando: "hiitsumo-corada-dedo-falando.gif", hIdle: "hiitsumo-corada-dedo.gif", salvarAudio: false },
     corada: { cabFalando: "cabeca-corada-falando.gif", cabIdle: "cabeca-corada.gif", hFalando: "hiitsumo-corada-falando.gif", hIdle: "hiitsumo-corada.gif", salvarAudio: false },
     V: { cabFalando: "cabeca-V-falando.gif", cabIdle: "cabeca-V.gif", hFalando: "hiitsumo-V-falando.gif", hIdle: "hiitsumo-V.gif", salvarAudio: false },
@@ -203,6 +228,7 @@ const _FALAS_GIFS = {
     chorando: { cabFalando: "cabeca-chorando-falando.gif", cabIdle: "cabeca-chorando.gif", hFalando: "hiitsumo-chorando-falando.gif", hIdle: "hiitsumo-chorando.gif", salvarAudio: false },
     nervosa: { cabFalando: "cabeca-nervosa-falando.gif", cabIdle: "cabeca-nervosa.gif", hFalando: "hiitsumo-nervosa-falando.gif", hIdle: "hiitsumo-nervosa.gif", salvarAudio: false },
     mago: { cabFalando: "cabeca-mago.gif", cabIdle: "cabeca-mago.gif", hFalando: "hiitsumo-frente-seria.gif", hIdle: "hiitsumo-frente-seria.gif", salvarAudio: false },
+    suspiro: { cabFalando: "cabeca-suspiro-falando.gif", cabIdle: "cabeca-suspiro.webp", hFalando: "hiitsumo-suspiro-falando.gif", hIdle: "hiitsumo-suspiro.webp", salvarAudio: false },
     franzida: { cabFalando: "cabeca-franzida-falando.gif", cabIdle: "cabeca-franzida.gif", hFalando: "hiitsumo-franzida-falando.gif", hIdle: "hiitsumo-franzida.gif", salvarAudio: false },
 };
 
@@ -222,6 +248,7 @@ function digitar_Mensagem(texto, elementoId, estado = "normal", velocidade = 40)
     textoCompleto = texto;
     pulando = false;
     digitando = true;
+    _marcarInicioDigitacao();
     elemento.textContent = "";
     elemento.style.display = "block";
 
@@ -248,7 +275,10 @@ function digitar_Mensagem(texto, elementoId, estado = "normal", velocidade = 40)
 
     let i = 0;
     intervaloDigitacaoAtual = setInterval(() => {
-        if (pulando) { elemento.textContent = textoCompleto; pulando = false; parar(); return; }
+        if (pulando) {
+            if (_puloValido()) { elemento.textContent = textoCompleto; pulando = false; parar(); return; }
+            pulando = false; // eco do clique que iniciou a fala: ignora
+        }
         if (i < texto.length) { elemento.textContent += texto.charAt(i++); }
         else { parar(); }
     }, velocidade);
@@ -308,6 +338,7 @@ function digitarMensagem_Boss(texto, elementoId, estado = "show", velocidade = 4
     textoCompleto = texto;
     pulando = false;
     digitando = true;
+    _marcarInicioDigitacao();
     avancarAposTerminarDigitacao = false;
     elemento.textContent = "";
     elemento.style.display = "block";
@@ -333,7 +364,10 @@ function digitarMensagem_Boss(texto, elementoId, estado = "show", velocidade = 4
 
     let i = 0;
     intervaloDigitacaoAtual = setInterval(() => {
-        if (pulando) { elemento.textContent = textoCompleto; pulando = false; parar(); return; }
+        if (pulando) {
+            if (_puloValido()) { elemento.textContent = textoCompleto; pulando = false; parar(); return; }
+            pulando = false; // eco do clique que iniciou a fala: ignora
+        }
         if (i < texto.length) { elemento.textContent += texto.charAt(i++); }
         else { parar(); }
     }, velocidade);

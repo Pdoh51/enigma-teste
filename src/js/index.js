@@ -91,6 +91,8 @@ const duranteShow = document.getElementById("duranteShow");
 const depoisShow = document.getElementById("depoisShow");
 const antesEspaco = document.getElementById("antesEspaco");
 const duranteEspaco = document.getElementById("duranteEspaco");
+const resolucaoBoa = document.getElementById("resolucaoBoa");
+const resolucaoErrada = document.getElementById("resolucaoErrada");
 // ================================================================================================================
 // UTILITÁRIOS
 // ================================================================================================================
@@ -135,7 +137,7 @@ function esconderOpcoes1() {
 
 function avancarOpcao(novoEstado) {
     HiitsumoEstado2 = novoEstado;
-    Opcoes1();
+    esconderOpcoes1();
     // Pequeno delay para garantir que o onclick terminou antes de chamar o tick
     setTimeout(() => {
         if (faseAtual === 0) tickBoss1();
