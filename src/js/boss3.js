@@ -71,29 +71,38 @@ function tickBoss3() {
         opcB1.style.display = "block";
         digitarOpcao('"Estamos apenas de passagem."', "opcaoB1");
 
-        opcA1.onclick = () => { avancarOpcao(HiitsumoEstado2 + 1); };
-        opcB1.onclick = () => { avancarOpcao(HiitsumoEstado2 + 5); };
+        opcA1.onclick = () => { avancarOpcao(11); };
+        opcB1.onclick = () => { avancarOpcao(15); };
     } else if (HiitsumoEstado2 === 11) {
         esconderOpcoes1();
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
 
         digitarMensagem_Boss(`Viajantes do tempo?`, "falaBoss", "dinossauro");
-        HiitsumoEstado2 += 1;
+        HiitsumoEstado2 = 12;
     } else if (HiitsumoEstado2 === 12) {
         digitarMensagem_Boss(`HA! Rapaz, conta otra aí pra mim agora.`, "falaBoss", "dinossauro");
-        HiitsumoEstado2 += 1;
+        HiitsumoEstado2 = 13;
     } else if (HiitsumoEstado2 === 13) {
         mensagem1.style.display = "flex";
         mensagem2.style.display = "none";
 
         digitar_Mensagem(`Os pioneiros da viagem do tempo, aliás…`, "falaHiitsumo", "surpresaClassico");
-        HiitsumoEstado2 += 1;
+        HiitsumoEstado2 = 14;
     } else if (HiitsumoEstado2 === 14) {
         digitar_Mensagem(`C-com a melhor máquina que…`, "falaHiitsumo", "surpresaClassico");
-        HiitsumoEstado2 += 13;
+        HiitsumoEstado2 = 27;
     } else if (HiitsumoEstado2 === 15) {
         esconderOpcoes1();
+        mensagem1.style.display = "none";
+        mensagem2.style.display = "flex";
+
+        digitarMensagem_Boss(`E o que é essa coisa aí que vocês trouxeram?`, "falaBoss", "dinossauro");
+        HiitsumoEstado2 = 16;
+    } else if (HiitsumoEstado2 === 16) {
+        digitarMensagem_Boss(`Não me lembro de ter colocado esse trambolho aí não…`, "falaBoss", "dinossauro");
+        HiitsumoEstado2 = 17;
+    } else if (HiitsumoEstado2 === 17) {
         mensagem1.style.display = "none";
         mensagem2.style.display = "none";
         opcoes1.style.display = "flex";
@@ -104,52 +113,43 @@ function tickBoss3() {
         opcB1.style.display = "block";
         digitarOpcao('"Um banheiro químico?"', "opcaoB1");
 
-        opcA1.onclick = () => { avancarOpcao(HiitsumoEstado2 + 1); };
-        opcB1.onclick = () => { avancarOpcao(HiitsumoEstado2 + 7); };
-    } else if (HiitsumoEstado2 === 16) {
+        opcA1.onclick = () => { avancarOpcao(18); };
+        opcB1.onclick = () => { avancarOpcao(22); };
+    } else if (HiitsumoEstado2 === 18) {
         esconderOpcoes1();
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
 
-        digitarMensagem_Boss(`E o que é essa coisa aí que vocês trouxeram?`, "falaBoss", "dinossauro");
-        HiitsumoEstado2 += 1;
-    } else if (HiitsumoEstado2 === 17) {
-        digitarMensagem_Boss(`Não me lembro de ter colocado esse trambolho aí não…`, "falaBoss", "dinossauro");
-        HiitsumoEstado2 += 1;
-    } else if (HiitsumoEstado2 === 18) {
-        mensagem1.style.display = "none";
-        mensagem2.style.display = "flex";
-
         digitarMensagem_Boss(`Uma máquina do tempo? Cês tão de brincadeira comigo, num é?`, "falaBoss", "dinossauro");
-        HiitsumoEstado2 += 1;
+        HiitsumoEstado2 = 19;
     } else if (HiitsumoEstado2 === 19) {
         mensagem1.style.display = "flex";
         mensagem2.style.display = "none";
 
         digitar_Mensagem(`É-é uma autêntica…`, "falaHiitsumo", "surpresaClassico");
-        HiitsumoEstado2 += 1;
+        HiitsumoEstado2 = 20;
     } else if (HiitsumoEstado2 === 20) {
-        esconderOpcoes1();
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
 
         digitarMensagem_Boss(`Ha! Essa é boa.`, "falaBoss", "dinossauro");
-        HiitsumoEstado2 += 1;
+        HiitsumoEstado2 = 21;
     } else if (HiitsumoEstado2 === 21) {
         mensagem1.style.display = "flex";
         mensagem2.style.display = "none";
 
         digitar_Mensagem(`É sério… ela é…`, "falaHiitsumo", "surpresaClassico");
-        HiitsumoEstado2 += 3;
+        HiitsumoEstado2 = 24;
     } else if (HiitsumoEstado2 === 22) {
+        esconderOpcoes1();
         mensagem1.style.display = "flex";
         mensagem2.style.display = "none";
 
         digitar_Mensagem(`Não, ${nomePlayer}. Não. Um banheiro químico é demais.`, "falaHiitsumo", "raiva1");
-        HiitsumoEstado2 += 1;
+        HiitsumoEstado2 = 23;
     } else if (HiitsumoEstado2 === 23) {
         digitar_Mensagem(`Inventa alguma outra coisa… sei lá. Mas um banheiro químico é um nível muito sujo de comparação.`, "falaHiitsumo", "raiva1");
-        HiitsumoEstado2 += 1;
+        HiitsumoEstado2 = 24;
     } else if (HiitsumoEstado2 === 24) {
         mensagem1.style.display = "none";
         mensagem2.style.display = "none";
@@ -158,20 +158,21 @@ function tickBoss3() {
         Hiitsumo.src = "./src/img/hiitsumo-surpresa-classico.gif";
         bossImg.src = "./src/img/boss2-rugindo.gif";
 
+        HiitsumoEstado2 = -1;
         setTimeout(() => {
             mensagem2.style.display = "flex";
             digitarMensagem_Boss(`E o que é então, garota? Já que tem alguém mentindo aqui, me diga com sinceridade. O que é que vocês fazem aqui?`, "falaBoss", "dinossauroBravo");
+            HiitsumoEstado2 = 25;
         }, 3000);
-        HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 25) {
         mensagem1.style.display = "flex";
         mensagem2.style.display = "none";
 
         digitar_Mensagem(`N-nós somos… v-viajantes… do tempo.`, "falaHiitsumo", "surpresaClassico");
-        HiitsumoEstado2 += 1;
+        HiitsumoEstado2 = 26;
     } else if (HiitsumoEstado2 === 26) {
         digitar_Mensagem(`É a nossa m-máquina e…`, "falaHiitsumo", "surpresaClassico");
-        HiitsumoEstado2 += 1;
+        HiitsumoEstado2 = 27;
     } else if (HiitsumoEstado2 === 27) {
         mensagem1.style.display = "none";
         mensagem2.style.display = "none";
@@ -180,20 +181,21 @@ function tickBoss3() {
         Hiitsumo.src = "./src/img/hiitsumo-surpresa-classico.gif";
         bossImg.src = "./src/img/boss2-rugindo.gif";
 
+        HiitsumoEstado2 = -1;
         setTimeout(() => {
             mensagem2.style.display = "flex";
             digitarMensagem_Boss(`Os humanos no ápice da civilização deles chegaram perto de desenvolver essa invenção com sucesso, mas não conseguiram, e aí você tá me dizendo que dois…`, "falaBoss", "dinossauroBravo");
+            HiitsumoEstado2 = 28;
         }, 3000);
-        HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 28) {
         digitarMensagem_Boss(`Dumb-looking and chopped like a baboon, tryna tell me they DID IT?!`, "falaBoss", "dinossauroBravo");
-        HiitsumoEstado2 += 1;
+        HiitsumoEstado2 = 29;
     } else if (HiitsumoEstado2 === 29) {
         digitarMensagem_Boss(`Cês tão mentindo pra mim, num nasci ontem.`, "falaBoss", "dinossauroBravo");
-        HiitsumoEstado2 += 1;
+        HiitsumoEstado2 = 30;
     } else if (HiitsumoEstado2 === 30) {
         digitarMensagem_Boss(`O que cês querem na minha área? Seus invasores.`, "falaBoss", "dinossauroBravo");
-        HiitsumoEstado2 += 1;
+        HiitsumoEstado2 = 31;
     } else if (HiitsumoEstado2 === 31) {
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
@@ -202,33 +204,33 @@ function tickBoss3() {
         Hiitsumo.src = "./src/img/hiitsumo.gif";
 
         digitarMensagem_Boss(`(A cor de pele de Hiitsumo parece deixar o pálido de medo e volta ao normal)`, "falaBoss", "dinossauroParado");
-        HiitsumoEstado2 += 1;
+        HiitsumoEstado2 = 32;
     } else if (HiitsumoEstado2 === 32) {
         mensagem1.style.display = "flex";
         mensagem2.style.display = "none";
         cabeca1.style.display = "flex";
 
         digitar_Mensagem(`Minha máquina do tempo funciona SIM!`, "falaHiitsumo", "raiva");
-        HiitsumoEstado2 += 1;
+        HiitsumoEstado2 = 33;
     } else if (HiitsumoEstado2 === 33) {
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
 
         digitarMensagem_Boss(`Não importa, fia! Eu quero saber o que vocês querem fazer aqui!`, "falaBoss", "dinossauroBravo");
-        HiitsumoEstado2 += 1;
+        HiitsumoEstado2 = 34;
     } else if (HiitsumoEstado2 === 34) {
         mensagem1.style.display = "none";
         mensagem2.style.display = "none";
         opcoes1.style.display = "flex";
 
         opcA1.style.display = "block";
-        digitarOpcao('"Por que você consegue falar?"', "opcaoA1");
+        digitarOpcao('"Uma peça da nossa máquina do tempo está aqui."', "opcaoA1");
 
         opcB1.style.display = "block";
-        digitarOpcao('"Uma peça da nossa máquina do tempo está aqui."', "opcaoB1");
+        digitarOpcao('"Por que você consegue falar?"', "opcaoB1");
 
-        opcA1.onclick = () => { avancarOpcao(HiitsumoEstado2 + 1); };
-        opcB1.onclick = () => { avancarOpcao(HiitsumoEstado2 + 13); };
+        opcA1.onclick = () => { avancarOpcao(47); };
+        opcB1.onclick = () => { avancarOpcao(35); };
     } else if (HiitsumoEstado2 === 35) {
         esconderOpcoes1();
         mensagem1.style.display = "none";
@@ -417,7 +419,7 @@ function tickBoss3() {
 
         dinossauroRugido.play();
         Hiitsumo.src = "./src/img/hiitsumo-surpresa.gif";
-        bossImg.src = "./src/img/boss2-surpresa.gif";
+        bossImg.src = "./src/img/boss2-rugindo.gif";
 
         setTimeout(() => {
             mensagem2.style.display = "flex";
@@ -439,10 +441,10 @@ function tickBoss3() {
         digitarOpcao('"Podemos te ajudar a lembrar."', "opcaoA1");
 
         opcB1.style.display = "block";
-        digitarOpcao('“Por que você não pergunta pra eles?”', "opcaoB1");
+        digitarOpcao('"Por que você não pergunta pra eles?"', "opcaoB1");
 
-        opcA1.onclick = () => { avancarOpcao(HiitsumoEstado2 + 1); };
-        opcB1.onclick = () => { avancarOpcao(HiitsumoEstado2 + 5); };
+        opcA1.onclick = () => { avancarOpcao(76); };
+        opcB1.onclick = () => { avancarOpcao(80); };
     } else if (HiitsumoEstado2 === 76) {
         esconderOpcoes1();
         mensagem1.style.display = "flex";
@@ -472,10 +474,11 @@ function tickBoss3() {
         dinossauroPerto.play();
         Hiitsumo.src = "./src/img/hiitsumo-surpresa.gif";
 
+        HiitsumoEstado2 = -1;                                  
         setTimeout(() => {
-            digitarMensagem_Boss(`(Dessa vez você não poderia evitar um conflito.)`, "falaBoss", "dinossauroParado");
+            digitarMensagem_Boss(`(Dessa vez você não poderia evitar um conflito.)`, "falaBoss", "dinossauroParado");                             
         }, 3000);
-        HiitsumoEstado2 += 3;
+        HiitsumoEstado2 = 83; 
     } else if (HiitsumoEstado2 === 80) {
         esconderOpcoes1();
         mensagem1.style.display = "flex";
@@ -509,7 +512,7 @@ function tickBoss3() {
         mensagem1.style.display = "flex";
         mensagem2.style.display = "none";
 
-        digitar_Mensagem(`“Isso é um… tópico sensível?... Eu falei alguma coisa errada?`, "falaHiitsumo", "preocupada");
+        digitar_Mensagem(`Isso é um… tópico sensível?... Eu falei alguma coisa errada?`, "falaHiitsumo", "preocupada");
         HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 85) {
         mensagem1.style.display = "none";
@@ -536,10 +539,10 @@ function tickBoss3() {
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
 
-        digitarMensagem_Boss(`Esquece as desculpas, só me ajuda e isso é o suficiente.`, "falaBoss", "dinossauroBravo");
+        digitarMensagem_Boss(`Esquece as desculpas, só me ajudar é o suficiente.`, "falaBoss", "dinossauroBravo");
         HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 91) {
-        digitarMensagem_Boss(`Meu sou um T-Rex, o nome completo é Tyrannosaurus rex!`, "falaBoss", "dinossauro");
+        digitarMensagem_Boss(`Eu sou um T-Rex, o nome completo é Tyrannosaurus rex!`, "falaBoss", "dinossauro");
         HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 92) {
         digitarMensagem_Boss(`Meus ancestrais era de milhões e milhões de anos atrás, se eu não me engano, era do período que cês chamaram de cretáceo!`, "falaBoss", "dinossauro");

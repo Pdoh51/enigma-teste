@@ -2,6 +2,9 @@
 const canvasJogo = document.getElementById('canvasJogo');
 const ctx = canvasJogo.getContext('2d');
 
+const MIN_METEOROS = 5;
+let meteorosRemovidos = new Set();
+
 let W = window.innerWidth;
 let H = window.innerHeight;
 canvasJogo.width = W;
@@ -221,9 +224,27 @@ function iniciarMinijogo() {
 
 // Sai do minijogo de vez (chamado quando as vidas zeram) e deixa a tela no
 // estilo intro, pronta pra continuar a história a partir daqui.
-function encerrarMinijogo() {
-    jogoAtivo = false;
-    elTelaJogo.style.display = 'none';
+function encerrarMinijogo(resultado) {          
+    setTimeout(() => {
+        jogoAtivo = false;
+        elTelaJogo.style.display = 'none';
+        window.pausadoPeloJogo = false;
+        definirControlesJogo(true);
+
+        fundo.style.display = 'flex';
+        introducao.style.display = 'flex';
+        mensagem.style.display = 'flex';
+        fundo.style.pointerEvents = 'none';
+        introducao.style.pointerEvents = 'auto';
+        mensagem.style.pointerEvents = 'auto';
+        hiitsumoInicial.style.display = 'none';
+        Hiitsumo.style.display = '';           
+
+        faseAtual = 4;
+        HiitsumoEstado2 = 0;
+        HiitsumoEstado3 = (resultado === 'vitoria') ? 200 : 130;
+        tickConexao4();
+    }, 0);
 }
 
 // ── Entrada ───────────────────────────────────────────────────────────────────
@@ -244,16 +265,27 @@ document.addEventListener('keydown', e => {
 document.addEventListener('keyup', e => { teclas[e.code] = false; });
 
 // ── Reiniciar (usado ao entrar no minijogo) ──────────────────────────────────
-function reiniciarJogo() {
+function reiniciarJogo(novaTentativa = false) {
+    if (!novaTentativa) {
+        meteorosRemovidos.clear();
+    } else {
+        const restantes = [...Array(elMeteoros.length).keys()].filter(i => !meteorosRemovidos.has(i));
+        if (restantes.length > MIN_METEOROS) {
+            meteorosRemovidos.add(restantes[Math.floor(Math.random() * restantes.length)]);
+        }
+    }
     vidas = 3;
     renderizarVidas(vidas);
     obstaculos = gerarDadosObstaculos();
-    elMeteoros.forEach(el => {
-        el.style.display = ''; el.style.opacity = '1'; el.style.transform = '';
+    elMeteoros.forEach((el, i) => {
+        el.style.opacity = '1'; el.style.transform = '';
+        if (meteorosRemovidos.has(i)) { obstaculos[i].vivo = false; el.style.display = 'none'; }
+        else { el.style.display = ''; }
     });
     alvo = criarAlvo();
     elAlvo.style.display = '';
     persY = CY - PERS_TAM / 2;
+    pegou = false; obsCapturado = null;
     estadoJogo = ESTADO.PARADO;
 }
 
@@ -508,8 +540,8 @@ function atualizar() {
             if (pegou) {
                 estadoJogo = ESTADO.PEGOU;
                 criarParticulas(PERS_X + PERS_TAM, persY + PERS_TAM / 2, '#5DCAA5');
-                mostrarFalaJogo("..."); // TODO: texto ao acertar/capturar a engrenagem
-                setTimeout(() => { pegou = false; alvo = criarAlvo(); estadoJogo = ESTADO.PARADO; }, 700);
+                definirControlesJogo(false);
+                setTimeout(() => encerrarMinijogo('vitoria'), 700);
 
             } else if (obsCapturado) {
                 vidas--;
@@ -521,12 +553,7 @@ function atualizar() {
                 obsCapturado = null;
 
                 if (vidas <= 0) {
-                    // Última vida — caixa com cabeça, e ao fechar sai do minijogo de vez
-                    // TODO: texto e estado/mood da fala de vidas zeradas
-                    mostrarDialogoJogo("...", "normal", () => {
-                        encerrarMinijogo();
-                        // TODO: continuar a história a partir daqui (ex: próximo estado da conexao4/5)
-                    });
+                    mostrarFimDeJogo();
                 } else if (vidas == 2) {
                     mostrarFalaJogo(`${nomePlayer}, você ainda poderia ser pior, acredite. Duas chances ainda.`);
                     setTimeout(() => { estadoJogo = ESTADO.PARADO; }, 300);
@@ -539,6 +566,24 @@ function atualizar() {
             }
         }
     }
+
+    const elFimDeJogo = document.getElementById('fimDeJogo');
+
+    function mostrarFimDeJogo() {
+        definirControlesJogo(false);            // sem controlar enquanto os botões estão na tela
+        elFimDeJogo.classList.add('visivel');
+    }
+
+    document.getElementById('btnTentarDeNovo').addEventListener('click', () => {
+        elFimDeJogo.classList.remove('visivel');
+        reiniciarJogo(true);                    // tira 1 meteoro e volta direto ao jogo, sem repetir as falas
+        definirControlesJogo(true);
+    });
+
+    document.getElementById('btnAceitarDestino').addEventListener('click', () => {
+        elFimDeJogo.classList.remove('visivel');
+        encerrarMinijogo('derrota');
+    });
 
     if (estadoJogo !== ESTADO.LANCANDO && estadoJogo !== ESTADO.RETRAINDO) {
         gancho.x = PERS_X + PERS_TAM;

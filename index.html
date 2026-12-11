@@ -16,7 +16,7 @@
 <body>
 
     <div id="fundo" class="fundo">
-        <img src="./src/img/Senha.png" alt="" id="fundoImg">
+        <img alt="" id="fundoImg">
     </div>
     <div id="magia" class="magia"></div>
 
@@ -84,17 +84,17 @@
             <div class="linha-senha">
                 <label for="senha">Resposta:</label>
                 <div class="campo-digitacao">
-                    <input id="senha" type="text" onfocus="esconderCursor()" onblur="mostrarCursor()" autofocus />
+                    <input id="senha" type="text" autofocus />
                 </div>
                 <button id="botaoEnviar" class="enviar" type="button">Enviar</button>
             </div>
 
             <div class="engrenagens" id="engrenagens">
-                <img src="./src/img/engranagem-vermelha.png" class="engrenagem" id="engrenagem0" />
-                <img src="./src/img/engranagem-vermelha.png" class="engrenagem" id="engrenagem1" />
-                <img src="./src/img/engranagem-vermelha.png" class="engrenagem" id="engrenagem2" />
-                <img src="./src/img/engranagem-vermelha.png" class="engrenagem" id="engrenagem3" />
-                <img src="./src/img/engranagem-vermelha.png" class="engrenagem" id="engrenagem4" />
+                <img src="./src/img/engrenagem-vermelha.png" class="engrenagem" id="engrenagem0" />
+                <img src="./src/img/engrenagem-vermelha.png" class="engrenagem" id="engrenagem1" />
+                <img src="./src/img/engrenagem-vermelha.png" class="engrenagem" id="engrenagem2" />
+                <img src="./src/img/engrenagem-vermelha.png" class="engrenagem" id="engrenagem3" />
+                <img src="./src/img/engrenagem-vermelha.png" class="engrenagem" id="engrenagem4" />
             </div>
         </div>
     </div>
@@ -143,9 +143,9 @@
 
         <canvas id="canvasJogo"></canvas>
 
-        <div id="gameoverJogo">
-            <h1>GAME OVER</h1>
-            <small>Pressione Espaço para reiniciar</small>
+        <div id="fimDeJogo">
+            <button id="btnTentarDeNovo" type="button">Tentar de novo</button>
+            <button id="btnAceitarDestino" type="button">Aceitar seu destino</button>
         </div>
 
         <!-- Caixa de fala do minijogo — sem a Hiitsumo aparecendo -->
@@ -175,6 +175,8 @@
     <audio id="depoisShow" src="./src/audio/depois-show.mp3"></audio>
     <audio id="antesEspaco" src="./src/audio/antes-espaco.mp3"></audio>
     <audio id="duranteEspaco" src="./src/audio/durante-espaco.mp3"></audio>
+    <audio id="resolucaoBoa" src="./src/audio/resolucao-boa.mp3"></audio>
+    <audio id="resolucaoErrada" src="./src/audio/resolucao-errada.mp3"></audio>
 
     <script src="./src/js/index.js"></script>
     <script src="./src/js/intro.js"></script>
